@@ -36,7 +36,14 @@ To test the contact form locally, run either `npx netlify dev` (the same setup a
 3. Generate the message with Gemini, or use the template if that fails.
 4. Email the message to the customer (best effort; sets `emailSent`).
 
-Email code lives in `server/lib/mailer.js` (Nodemailer through Gmail).
+Email code lives in `server/lib/mailer.js` (Nodemailer through Gmail). `MAIL_DRY_RUN=1` builds emails without sending them.
+
+## Meeting confirmation and reminders (`server/lib/meetings.js`)
+
+- A form with a date and time is saved as `pending` (in `store.js`: Netlify Blobs on Netlify, `server/.data/` in Express). Arovi's email gets a signed link to `/api/meeting/confirm` (`confirmPage.js`).
+- GET shows a Confirm button. Only POST confirms, so link scanners can't confirm by accident. Confirming emails the customer.
+- `runReminders()` runs every 15 min (`netlify/functions/reminders.mjs`, or a `setInterval` in Express). It emails confirmed meetings that start within 2 h, once each, and deletes records a day after the meeting.
+- Times are Philippine time (UTC+8). Links are signed with `CONFIRM_SECRET`, or a key derived from `GMAIL_APP_PASSWORD` if that isn't set, so changing the password breaks old links.
 
 ## Rules
 

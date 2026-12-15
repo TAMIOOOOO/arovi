@@ -151,18 +151,6 @@ fieldset button:hover {
     line-height: 1.55;
     color: var(--muted);
 }
-.aiMessage {
-    margin-top: 16px;
-    padding: 16px;
-    font-size: .98rem;
-    line-height: 1.7;
-    color: var(--ink);
-    white-space: pre-wrap;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-}
-
 .aiErrorBox {
     padding: 16px;
     font-size: .95rem;

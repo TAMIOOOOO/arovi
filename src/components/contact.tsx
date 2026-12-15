@@ -24,9 +24,9 @@ async function requestConfirmation(payload: FormPayload): Promise<ConfirmationRe
         return data as ConfirmationResult
     } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError')
-            throw new Error('This is taking too long. Please try again.')
+            throw new Error('This is taking too long. Please try again.', { cause: err })
         if (err instanceof TypeError)
-            throw new Error('We could not reach the server. Please check your connection and try again.')
+            throw new Error('We could not reach the server. Please check your connection and try again.', { cause: err })
         throw err
     } finally {
         clearTimeout(timer)
@@ -37,13 +37,11 @@ function Contactsect(){
     const [phase, setPhase] = useState<Phase>('idle')
     const [result, setResult] = useState<ConfirmationResult | null>(null)
     const [error, setError] = useState('')
-    const [copied, setCopied] = useState(false)
     const lastPayload = useRef<FormPayload | null>(null)
 
     async function generate(payload: FormPayload) {
         setPhase('loading')
         setError('')
-        setCopied(false)
         try {
             setResult(await requestConfirmation(payload))
             setPhase('success')
@@ -61,14 +59,6 @@ function Contactsect(){
         lastPayload.current = payload
         await generate(payload)
         form.reset()      // the payload is kept in lastPayload, so "Try again" still works
-    }
-
-    async function copyMessage() {
-        if (!result) return
-        try {
-            await navigator.clipboard.writeText(result.message)
-            setCopied(true)
-        } catch { /* clipboard blocked: the text is still selectable on screen */ }
     }
 
     return(
@@ -162,22 +152,28 @@ function Contactsect(){
                     {phase === 'loading' && (
                         <div className="aiLoading">
                             <span className="aiSpinner" aria-hidden="true"></span>
-                            <span>Preparing your confirmation message…</span>
+                            <span>Sending your request…</span>
                         </div>
                     )}
 
                     {phase === 'success' && result && (
                         <div className="aiResult">
                             <strong className="aiTitle">We received your request</strong>
+                            {result.emailSent ? (
+                                <p className="aiNote">
+                                    Check your email for your schedule request confirmation. If you
+                                    don't see it in a few minutes, look in your spam folder.
+                                </p>
+                            ) : (
+                                <p className="aiNote">
+                                    Our team will contact you using the email or phone number you
+                                    provided.
+                                </p>
+                            )}
                             <p className="aiNote">
                                 This is not a confirmed booking yet. Our team will review your
                                 request and contact you once the schedule is approved.
-                                {result.emailSent && ' A copy of this message was sent to your email.'}
                             </p>
-                            <div className="aiMessage">{result.message}</div>
-                            <button type="button" className="aiBtn" onClick={copyMessage}>
-                                {copied ? 'Copied' : 'Copy message'}
-                            </button>
                         </div>
                     )}
 

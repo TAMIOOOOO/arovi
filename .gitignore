@@ -25,3 +25,6 @@ dist-ssr
 
 # secrets
 .env
+
+# local meeting requests (Express dev only)
+server/.data
