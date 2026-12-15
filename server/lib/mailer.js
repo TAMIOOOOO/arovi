@@ -17,6 +17,7 @@ function getTransport() {
 const COMPANY = () => process.env.COMPANY_NAME || 'Arovi Engineering'
 const FROM = () => `"${COMPANY()}" <${process.env.GMAIL_USER}>`
 const OWNER = () => process.env.OWNER_EMAIL || process.env.GMAIL_USER
+const ownerReplyTo = () => OWNER()?.split(',')[0].trim() || undefined
 
 const send = (email) => getTransport().sendMail({ from: FROM(), ...email })
 
@@ -62,7 +63,7 @@ export function sendMeetingConfirmed(data) {
   const d = describe(data)
   return send({
     to: data.email,
-    replyTo: OWNER().split(',')[0].trim(),
+    replyTo: ownerReplyTo(),
     subject: `Your consultation is confirmed: ${d.schedule}`,
     text: `Dear ${d.firstName},
 
@@ -81,7 +82,7 @@ export function sendMeetingReminder(data) {
   const d = describe(data)
   return send({
     to: data.email,
-    replyTo: OWNER().split(',')[0].trim(),
+    replyTo: ownerReplyTo(),
     subject: `Reminder: your consultation with ${COMPANY()} is in about 2 hours`,
     text: `Dear ${d.firstName},
 
@@ -99,7 +100,7 @@ ${signature()}`,
 export function sendAcknowledgment(data, message) {
   return send({
     to: data.email,
-    replyTo: OWNER().split(',')[0].trim(),
+    replyTo: ownerReplyTo(),
     subject: 'We received your consultation request',
     text: message,
   })

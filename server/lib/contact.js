@@ -58,5 +58,5 @@ export async function handleContact(body, options = {}) {
     console.error('[mail] customer email failed:', err.message)
   }
 
-  return { status: 200, body: { message, source, emailSent } }
+  return { status: 200, body: { message, source, emailSent, sentTo: emailSent ? data.email : null } }
 }

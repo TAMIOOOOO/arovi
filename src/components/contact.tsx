@@ -7,7 +7,7 @@ const API_URL = import.meta.env.VITE_API_URL ?? ''
 
 type Phase = 'idle' | 'loading' | 'success' | 'error'
 type FormPayload = Record<string, string>
-type ConfirmationResult = { message: string; source: 'ai' | 'template'; emailSent: boolean }
+type ConfirmationResult = { message: string; source: 'ai' | 'template'; emailSent: boolean; sentTo?: string | null }
 
 async function requestConfirmation(payload: FormPayload): Promise<ConfirmationResult> {
     const controller = new AbortController()
@@ -161,8 +161,9 @@ function Contactsect(){
                             <strong className="aiTitle">We received your request</strong>
                             {result.emailSent ? (
                                 <p className="aiNote">
-                                    Check your email for your schedule request confirmation. If you
-                                    don't see it in a few minutes, look in your spam folder.
+                                    We sent your schedule request confirmation to{' '}
+                                    <strong>{result.sentTo}</strong>. If you don't see it in a few
+                                    minutes, check your spam folder.
                                 </p>
                             ) : (
                                 <p className="aiNote">
