@@ -1,4 +1,4 @@
-import '/src/css/servicessect.css'
+import '/src/css/Servicessect.css'
 
 type Service = {
     title: string;

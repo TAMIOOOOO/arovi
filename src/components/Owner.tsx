@@ -1,5 +1,5 @@
 import robiPhoto from '../assets/robi-balboa.png'
-import '/src/css/ownersect.css'
+import '/src/css/Ownersect.css'
 
 function OwnerSection() {
     return (

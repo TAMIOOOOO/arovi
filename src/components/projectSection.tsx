@@ -1,5 +1,9 @@
 import { useEffect, useRef } from 'react'
 import '/src/css/Home.css'
+import sample1 from '../assets/sampleproj/sample1.jpg'
+import sample2 from '../assets/sampleproj/sample2.jpg'
+import sample3 from '../assets/sampleproj/sample3.jpg'
+import sample4 from '../assets/sampleproj/sample4.jpg'
 
 // Where the two buttons go. Swap for real pages/URLs when you have them,
 // e.g. '/projects' or 'https://facebook.com/yourpage'.
@@ -33,22 +37,22 @@ function ProjectSection() {
 
     const sampleProjects: ProjectDetails[] = [
     {
-        imgSrc: "/src/assets/sampleproj/sample1.jpg",
+        imgSrc: sample1,
         ProjectName: "Commercial Building Electrical System",
         ProjectDetails: "Electrical planning, system design, and installation for a modern commercial building."
     },
     {
-        imgSrc: "/src/assets/sampleproj/sample2.jpg",
+        imgSrc: sample2,
         ProjectName: "Industrial Power Distribution",
         ProjectDetails: "Power distribution system design focused on operational reliability, safety, and efficiency."
     },
     {
-        imgSrc: "/src/assets/sampleproj/sample3.jpg",
+        imgSrc: sample3,
         ProjectName: "Residential Electrical Installation",
         ProjectDetails: "Complete electrical layout and installation solutions for a residential development."
     },
     {
-        imgSrc: "/src/assets/sampleproj/sample4.jpg",
+        imgSrc: sample4,
         ProjectName: "Lighting and Illumination Design",
         ProjectDetails: "Energy-efficient lighting solutions designed to improve visibility, functionality, and aesthetics."
     }

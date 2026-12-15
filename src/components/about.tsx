@@ -1,4 +1,4 @@
-import '/src/css/aboutsect.css'
+import '/src/css/Aboutsect.css'
 
 type Pillar = {
     number: string;

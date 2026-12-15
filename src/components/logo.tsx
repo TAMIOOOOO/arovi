@@ -1,4 +1,4 @@
-import aroviMainLogo from '../assets/logo/aroviMainlogo.png'
+import aroviMainLogo from '../assets/logo/aroviMainLogo.png'
 import '/src/css/Header.css'
 function Logo(){
     return(
