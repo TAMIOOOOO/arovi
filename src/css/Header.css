@@ -1,0 +1,158 @@
+#Header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px clamp(16px, 4vw, 48px);
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+#Logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logoNameDesc {
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+}
+.logoNameDesc .mainBrand {
+    font-size: 18px;
+    line-height: 1.1;
+    letter-spacing: .02em;
+    color: var(--heading);
+}
+.logoNameDesc .desc {
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.Header-Container {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+.Header-Container li {
+    list-style: none;
+    position: relative;
+    padding: 6px 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    cursor: pointer;
+}
+
+.Header-Container a {
+    text-decoration: none;
+    color: var(--heading);
+}
+.Header-Container li::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 2px; width: 0;
+    background: var(--amber);
+    transition: width .25s ease;
+}
+.Header-Container li:hover::after { width: 100%; }
+
+/* hamburger button: hidden on desktop */
+.menuToggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;            /* 44px = comfortable touch target */
+    height: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+.menuToggle span {
+    display: block;
+    height: 2px;
+    background: var(--heading);
+    border-radius: 2px;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.menuToggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menuToggle.open span:nth-child(2) { opacity: 0; }
+.menuToggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* theme toggle */
+#Header nav { margin-left: auto; }
+.themeToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-left: 12px;
+    color: var(--heading);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background .2s;
+}
+.themeToggle:hover { background: var(--line); }
+.themeToggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.themeToggle svg { width: 20px; height: 20px; }
+.themeToggle .iconSun { display: none; }
+:root[data-theme="dark"] .themeToggle .iconSun { display: block; }
+:root[data-theme="dark"] .themeToggle .iconMoon { display: none; }
+
+/* keep anchor targets from hiding under the sticky header */
+html { scroll-padding-top: 80px; }
+
+@media (max-width: 900px) {
+    .Header-Container { gap: 22px; }
+    .logoNameDesc .desc { display: none; }
+}
+
+@media (max-width: 760px) {
+    .menuToggle { display: flex; }
+    .themeToggle { margin-left: auto; margin-right: 4px; }
+
+    #Header nav {
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: var(--header-bg-solid);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 24px rgba(14, 26, 43, .08);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .3s ease;
+    }
+    #Header nav.open { max-height: 400px; }
+
+    .Header-Container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px clamp(16px, 4vw, 48px) 16px;
+    }
+    .Header-Container li { padding: 0; }
+    .Header-Container li::after { display: none; }
+    .Header-Container a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 380px) {
+    .logoNameDesc .mainBrand { font-size: 15px; }
+    #Logo img { height: 40px; width: auto; }
+}

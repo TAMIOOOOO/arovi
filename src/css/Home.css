@@ -1,0 +1,210 @@
+/* ===== Banner (merged: your layout + the 3D scene) ===== */
+.welcomeBanner {
+    position: relative;          /* lets the 3D scene sit behind the text */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;            /* fallback */
+    min-height: 90svh;           /* stable on mobile (URL bar doesn't resize it) */
+    padding: 48px 0;
+    background: radial-gradient(ellipse at 50% 60%, #24406a 0%, #0e1a2b 70%);
+    color: #f3f6fb;
+}
+
+/* 3D scene covers the whole banner, behind everything */
+.bannerModel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+/* soft dark veil over the scene so the text stays readable */
+.bannerModel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 55%,
+        rgba(8, 16, 30, .78) 0%,
+        rgba(8, 16, 30, .45) 55%,
+        rgba(8, 16, 30, .10) 100%);
+}
+
+.powerScene {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+}
+.powerScene:active { cursor: grabbing; }
+
+.textAreaBanner {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;        /* drag passes through to the scene */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 0 clamp(16px, 4vw, 48px);
+}
+
+.ButtonArea {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;        /* buttons stay clickable */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 0 clamp(16px, 4vw, 48px);
+}
+
+.ButtonArea button {
+    padding: 12px 22px;
+    min-height: 44px;            /* touch-friendly */
+}
+
+.welcomeBanner .p1 { color: #f3f6fb; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 700; line-height: 1.1; text-align: center; }
+.welcomeBanner .p2 { color: #d4dcea; font-size: 1.1rem; line-height: 1.6; max-width: 60ch; text-align: center; }
+.welcomeBanner .p3 { color: #f3f6fb; font-size: 1.05rem; line-height: 1.6; max-width: 60ch; text-align: center; }
+/* ===== end banner ===== */
+
+.homeBody { font-family: inherit; background: var(--page); }
+
+/* ===== Stats + projects ===== */
+#projectArea {
+    padding: 80px clamp(16px, 5vw, 64px);
+    background: var(--bg);
+}
+
+.projectbanner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.Projectcontainer {
+    padding: 28px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--amber);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.Projectcontainer h2 { font-size: 3rem; line-height: 1; font-weight: 700; color: var(--heading); }
+.Projectcontainer h3 { margin-top: 10px; font-size: 1rem; font-weight: 600; color: var(--ink); }
+.Projectcontainer p  { margin-top: 6px; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+
+#projectArea hr {
+    max-width: 1200px;
+    margin: 64px auto 0 !important;
+    border: 0; height: 1px;
+    background: var(--line);
+}
+
+.Banner2 h1 {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    color: var(--heading);
+    letter-spacing: -.01em;
+}
+.Banner2 h1::after {
+    content: "";
+    display: block;
+    width: 56px; height: 3px;
+    margin: 16px auto 0;
+    background: var(--amber);
+}
+
+/* ===== Endless sliding projects (hold and drag) ===== */
+.projectsMarquee {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 16px 0 24px;          /* room for hover lift + shadow */
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;           /* swipe sideways to drag, up/down still scrolls the page */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.projectsMarquee.dragging { cursor: grabbing; }
+.projectsMarquee.dragging .sampleContainer { transform: none; }
+.projectsMarquee img { -webkit-user-drag: none; pointer-events: none; }
+
+.projectsTrack {
+    display: flex;
+    width: max-content;
+    will-change: transform;        /* moved by script, see ProjectsSlider */
+}
+.sampleContainer {
+    flex: 0 0 280px;
+    margin-right: 24px;      /* margin (not gap) keeps the loop seamless */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.sampleContainer:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+.sampleContainer img { width: 100%; height: 190px; object-fit: cover; }
+.sampleContainer h3 { padding: 18px 20px 6px; font-size: 1.05rem; color: var(--heading); }
+.sampleContainer p  { padding: 0 20px 22px; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+
+.morebanner { margin: 48px auto 0; max-width: 1200px; }
+.seemore { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+.allProjects, .portfolioReviews {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .15s;
+}
+.allProjects { background: var(--navy); color: #fff; border: 1.5px solid var(--navy); }
+.allProjects:hover { background: var(--navy-2); border-color: var(--navy-2); transform: translateY(-1px); }
+.portfolioReviews { background: transparent; color: var(--heading); border: 1.5px solid var(--heading); }
+.portfolioReviews:hover { background: var(--heading); color: var(--page); transform: translateY(-1px); }
+
+/* ===== Footer ===== */
+.footer {
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px;
+    background: var(--navy);
+    color: #9fb0c6;
+    font-size: .85rem;
+    letter-spacing: .04em;
+}
+
+@media (max-width: 900px) {
+    .projectbanner { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+    .sampleContainer { flex-basis: 250px; }
+    .projectbanner { grid-template-columns: 1fr; }
+    #projectArea { padding: 48px 16px; }
+    .Projectcontainer h2 { font-size: 2.4rem; }
+    .welcomeBanner .p2 { font-size: 1rem; }
+    .welcomeBanner .p3 { font-size: .95rem; }
+    .ButtonArea { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
+    .allProjects, .portfolioReviews { width: 100%; text-align: center; }
+    .seemore { padding: 0 8px; }
+}
+
+/* touch devices: no sticky hover lift */
+@media (hover: none) {
+    .sampleContainer:hover { transform: none; }
+}

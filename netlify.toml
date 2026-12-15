@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# `npx netlify dev` runs Vite and the functions together on one port
+[dev]
+  command = "npm run dev"
+  targetPort = 5173
+  autoLaunch = false

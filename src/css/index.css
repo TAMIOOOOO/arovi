@@ -1,0 +1,111 @@
+:root {
+    --navy: #0e1a2b;
+    --navy-2: #24406a;
+    --amber: #f5b324;
+    --ink: #14202e;
+    --muted: #5d6b7c;
+    --line: #e3e8ef;
+    --bg: #f6f8fb;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(14, 26, 43, .08);
+
+    /* theme tokens (light) */
+    --heading: #0e1a2b;            /* headings / text that used to be navy */
+    --page: #fff;                  /* page background */
+    --surface: #fff;               /* cards, inputs */
+    --header-bg: rgba(255, 255, 255, .88);
+    --header-bg-solid: rgba(255, 255, 255, .98);
+    --field-border: #d5dce6;
+    --on-amber: #0e1a2b;
+    --shadow-hover: 0 18px 40px rgba(14, 26, 43, .14);
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --navy: #2a4266;               /* buttons / footer / CTA backgrounds */
+    --navy-2: #36537f;
+    --amber: #e3ad45;              /* softer amber, less glare on dark */
+    --heading: #e4e9f0;            /* off-white, not pure white */
+    --ink: #cfd6e0;
+    --muted: #94a0b0;
+    --line: #2f3a4b;
+    --bg: #1a212c;
+    --page: #151b24;               /* soft charcoal instead of near-black */
+    --surface: #202938;
+    --header-bg: rgba(21, 27, 36, .88);
+    --header-bg-solid: rgba(21, 27, 36, .98);
+    --field-border: #3a4658;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    --shadow-hover: 0 18px 40px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+}
+
+/* tone down bright photos a little in dark mode */
+:root[data-theme="dark"] img { filter: brightness(.9); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;   /* stop iOS auto-enlarging text in landscape */
+}
+
+body { overflow-x: hidden; }          /* no accidental sideways scroll on phones */
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    color: var(--ink);
+    background: var(--page);
+    transition: background .25s ease, color .25s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ===== Mecha wiring background =====
+   One SVG tile used as a mask, so the wire color follows the theme. */
+:root {
+    --wire: rgba(14, 26, 43, .075);
+    --wire-tile: 400px;
+}
+:root[data-theme="dark"] {
+    --wire: rgba(150, 185, 235, .09);
+}
+
+#services,
+#projectArea,
+#about,
+#owner {
+    position: relative;
+    isolation: isolate;               /* keeps the wiring behind the content, above the section color */
+}
+#services::before,
+#projectArea::before,
+#about::before,
+#owner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--wire);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='bevel'%3E%3Cpath d='M0 60H90L120 90H260L290 60H400'/%3E%3Cpath d='M0 220H70L100 250H210L240 220H400'/%3E%3Cpath d='M0 340H120L150 370H250L280 340H400'/%3E%3Cpath d='M310 0V110L340 140V250L310 280V400'/%3E%3Cpath d='M70 400V330L40 300V180L70 150V0'/%3E%3Cpath d='M190 120H300' stroke-dasharray='5 7'/%3E%3Cpath d='M0 150H40' stroke-dasharray='5 7'/%3E%3Cpath d='M180 190H196M180 190V206M220 330H204M220 330V314'/%3E%3Crect x='158' y='84' width='22' height='12' rx='2'/%3E%3Crect x='334' y='190' width='12' height='22' rx='2'/%3E%3Crect x='34' y='214' width='22' height='12' rx='2'/%3E%3Ccircle cx='260' cy='90' r='6'/%3E%3Ccircle cx='100' cy='250' r='6'/%3E%3Ccircle cx='340' cy='140' r='6'/%3E%3Ccircle cx='70' cy='150' r='6'/%3E%3Ccircle cx='150' cy='370' r='6'/%3E%3Ccircle cx='260' cy='90' r='2' fill='black'/%3E%3Ccircle cx='100' cy='250' r='2' fill='black'/%3E%3Ccircle cx='340' cy='140' r='2' fill='black'/%3E%3Ccircle cx='70' cy='150' r='2' fill='black'/%3E%3Ccircle cx='150' cy='370' r='2' fill='black'/%3E%3Ccircle cx='310' cy='60' r='3.5' fill='black'/%3E%3Ccircle cx='70' cy='220' r='3.5' fill='black'/%3E%3Ccircle cx='240' cy='220' r='3.5' fill='black'/%3E%3Ccircle cx='200' cy='120' r='3.5' fill='black'/%3E%3Ccircle cx='300' cy='120' r='3.5' fill='black'/%3E%3C/svg%3E") 0 0 / var(--wire-tile) var(--wire-tile) repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='bevel'%3E%3Cpath d='M0 60H90L120 90H260L290 60H400'/%3E%3Cpath d='M0 220H70L100 250H210L240 220H400'/%3E%3Cpath d='M0 340H120L150 370H250L280 340H400'/%3E%3Cpath d='M310 0V110L340 140V250L310 280V400'/%3E%3Cpath d='M70 400V330L40 300V180L70 150V0'/%3E%3Cpath d='M190 120H300' stroke-dasharray='5 7'/%3E%3Cpath d='M0 150H40' stroke-dasharray='5 7'/%3E%3Cpath d='M180 190H196M180 190V206M220 330H204M220 330V314'/%3E%3Crect x='158' y='84' width='22' height='12' rx='2'/%3E%3Crect x='334' y='190' width='12' height='22' rx='2'/%3E%3Crect x='34' y='214' width='22' height='12' rx='2'/%3E%3Ccircle cx='260' cy='90' r='6'/%3E%3Ccircle cx='100' cy='250' r='6'/%3E%3Ccircle cx='340' cy='140' r='6'/%3E%3Ccircle cx='70' cy='150' r='6'/%3E%3Ccircle cx='150' cy='370' r='6'/%3E%3Ccircle cx='260' cy='90' r='2' fill='black'/%3E%3Ccircle cx='100' cy='250' r='2' fill='black'/%3E%3Ccircle cx='340' cy='140' r='2' fill='black'/%3E%3Ccircle cx='70' cy='150' r='2' fill='black'/%3E%3Ccircle cx='150' cy='370' r='2' fill='black'/%3E%3Ccircle cx='310' cy='60' r='3.5' fill='black'/%3E%3Ccircle cx='70' cy='220' r='3.5' fill='black'/%3E%3Ccircle cx='240' cy='220' r='3.5' fill='black'/%3E%3Ccircle cx='200' cy='120' r='3.5' fill='black'/%3E%3Ccircle cx='300' cy='120' r='3.5' fill='black'/%3E%3C/svg%3E") 0 0 / var(--wire-tile) var(--wire-tile) repeat;
+}
+
+@media (max-width: 520px) {
+    :root { --wire-tile: 280px; }
+}
+
+/* ===== Services heading: soft amber glow (dark mode) =====
+   Lives here and uses #services so no other stylesheet can override it. */
+:root[data-theme="dark"] #services .servicesHeader h1 {
+    color: #ebc77f;
+    text-shadow:
+        0 0 8px rgba(235, 199, 127, .28),
+        0 0 24px rgba(227, 173, 69, .2),
+        0 0 48px rgba(227, 173, 69, .12);
+}
+:root[data-theme="dark"] #services .servicesHeader h1::after {
+    box-shadow: 0 0 10px rgba(227, 173, 69, .55), 0 0 22px rgba(227, 173, 69, .3);
+}
